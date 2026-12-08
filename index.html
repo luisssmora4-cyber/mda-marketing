@@ -2,10 +2,19 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>MDA MKTG Agency — En proceso</title>
   <meta name="description" content="MDA MKTG Agency — Sitio web en proceso. Muy pronto nueva experiencia digital." />
-  <meta name="theme-color" content="#FD631B" />
+  <meta name="theme-color" content="#7B1B03" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://mda-marketing.com/" />
+  <meta property="og:title" content="MDA MKTG Agency — En proceso" />
+  <meta property="og:description" content="MDA MKTG Agency — Muy pronto nuestra nueva web." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="MDA MKTG Agency — En proceso" />
+  <meta name="twitter:description" content="MDA MKTG Agency — Muy pronto nuestra nueva web." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Crect width='256' height='256' rx='48' fill='%23FD631B'/%3E%3Cg transform='translate(20, 79) scale(0.955)' fill='%23FFFFFF'%3E%3Cpath d='M 0,0 L 31.5,0 L 53,77.5 L 74.5,0 L 120.5,0 A 51.8,52.75 0 0 1 120.5,105.5 L 76.8,105.5 L 83.9,79.8 L 120.5,79.8 A 26.7,27.15 0 0 0 120.5,25.5 L 87.5,25.5 L 68.9,93.4 A 16.5,16.5 0 0 1 37.1,93.4 L 19.6,30.5 L 19.6,105.5 L 0,105.5 Z'/%3E%3Cpath d='M 168,0 L 191,0 L 225.5,105.5 L 202,105.5 L 194.8,79.5 L 176,79.5 L 176,63.5 L 190.4,63.5 L 178.4,20 L 168,20 Z'/%3E%3C/g%3E%3C/svg%3E" />
   <style>
     :root {
@@ -36,17 +45,29 @@
       padding: 0;
     }
 
-    html,
-    body {
+    html {
       width: 100%;
       height: 100%;
+      background-color: var(--orange-deep);
+      overscroll-behavior: none;
+    }
+
+    body {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
       overflow: hidden;
+      overscroll-behavior: none;
+      touch-action: none;
       background-color: var(--orange-deep);
       color: var(--white);
       font-family: 'Plus Jakarta Sans', 'Avenir Next', 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       user-select: none;
+      -webkit-user-select: none;
       -webkit-tap-highlight-color: transparent;
     }
 
@@ -58,11 +79,10 @@
       inset: 0;
       z-index: 0;
       overflow: hidden;
-      background:
-        linear-gradient(135deg, #6E1802 0%, #992507 52%, #7D1B03 100%);
+      background: linear-gradient(135deg, #6E1802 0%, #992507 52%, #7D1B03 100%);
     }
 
-    /* Sombra naranja oscura opuesta al cursor para efecto direccional vivo */
+    /* Sombra naranja oscura opuesta al cursor/dedo para efecto direccional vivo */
     .gradient-shadow {
       position: absolute;
       inset: -12%;
@@ -91,7 +111,7 @@
       pointer-events: none;
     }
 
-    /* Foco principal naranja original (#FD631B) que sigue al cursor */
+    /* Foco principal naranja original (#FD631B) que sigue al cursor o al dedo */
     .gradient-cursor {
       position: absolute;
       inset: -12%;
@@ -107,7 +127,30 @@
       pointer-events: none;
     }
 
-    /* Pulso de luz cálida detrás del logo al hacer hover */
+    /* Ajuste fino del radio del degradado en pantallas verticales móviles */
+    @media (orientation: portrait) and (max-width: 768px) {
+      .gradient-cursor {
+        background: radial-gradient(
+          circle 42vmax at var(--mx) var(--my),
+          rgba(255, 122, 48, 0.98) 0%,
+          rgba(253, 99, 27, 0.95) 26%,
+          rgba(232, 78, 17, 0.74) 48%,
+          rgba(164, 42, 8, 0.22) 72%,
+          rgba(110, 24, 2, 0) 92%
+        );
+      }
+      .gradient-trail {
+        background: radial-gradient(
+          ellipse 58vmax 52vmax at var(--tx) var(--ty),
+          rgba(253, 99, 27, 0.76) 0%,
+          rgba(224, 74, 16, 0.46) 36%,
+          rgba(154, 38, 8, 0.14) 66%,
+          rgba(110, 24, 2, 0) 90%
+        );
+      }
+    }
+
+    /* Pulso de luz cálida detrás del logo al interactuar */
     .gradient-logo-glow {
       position: absolute;
       inset: 0;
@@ -138,13 +181,13 @@
     .film-grain {
       position: absolute;
       inset: 0;
-      opacity: 0.042;
+      opacity: 0.04;
       mix-blend-mode: overlay;
       pointer-events: none;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
-    /* Onda luminosa sutil al hacer clic */
+    /* Onda luminosa sutil al tocar o hacer clic */
     .click-ripple {
       position: fixed;
       width: 24px;
@@ -165,29 +208,28 @@
       }
       100% {
         opacity: 0;
-        transform: translate(-50%, -50%) scale(14);
+        transform: translate(-50%, -50%) scale(13);
       }
     }
 
-    @keyframes bgFadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-
     /* ======================================================
-       CONTENEDOR CENTRAL HERO
+       CONTENEDOR CENTRAL HERO (PC + MÓVIL VERTICAL/HORIZONTAL)
        ====================================================== */
     .hero-main {
       position: relative;
       z-index: 5;
       width: 100%;
+      height: 100vh;
       height: 100dvh;
-      min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: clamp(1.5rem, 4vw, 3rem);
+      padding:
+        max(1.25rem, env(safe-area-inset-top, 0px))
+        max(1.25rem, env(safe-area-inset-right, 0px))
+        max(2.6rem, calc(env(safe-area-inset-bottom, 0px) + 1.5rem))
+        max(1.25rem, env(safe-area-inset-left, 0px));
     }
 
     .brand-lockup-zone {
@@ -195,11 +237,12 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      width: 100%;
       perspective: 900px;
     }
 
     /* ======================================================
-       LOGO MDA INTERACTIVO + EFECTO DE APARECER Y HOVER
+       LOGO MDA INTERACTIVO + EFECTO DE APARECER Y HOVER/TOQUE
        ====================================================== */
     .logo-heading {
       margin: 0;
@@ -207,6 +250,9 @@
       font-size: inherit;
       font-weight: inherit;
       line-height: 1;
+      display: flex;
+      justify-content: center;
+      width: 100%;
     }
 
     .mda-logo-trigger {
@@ -214,20 +260,22 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      width: clamp(220px, 34vw, 420px);
-      padding: clamp(1.1rem, 2.2vw, 1.8rem) clamp(1.2rem, 2.5vw, 2rem);
+      /* Escala armónica tanto en PC 4K como en móvil vertical y horizontal */
+      width: clamp(190px, min(68vw, 48dvh), 420px);
+      padding: clamp(0.85rem, 2.2vw, 1.75rem) clamp(0.95rem, 2.4vw, 1.9rem);
       cursor: pointer;
       outline: none;
       transform-style: preserve-3d;
       will-change: transform;
       border-radius: 20px;
+      container-type: inline-size;
     }
 
     .mda-logo-trigger:focus-visible {
       box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.72);
     }
 
-    /* Halo suave que se intensifica al pasar el cursor sobre el logo */
+    /* Halo suave que se intensifica en hover (PC) o al pulsar (móvil) */
     .mda-logo-halo {
       position: absolute;
       inset: -14% -10%;
@@ -248,21 +296,32 @@
       z-index: -1;
     }
 
-    .mda-logo-trigger:hover .mda-logo-halo,
+    .mda-logo-trigger.is-active .mda-logo-halo,
     .mda-logo-trigger:focus-visible .mda-logo-halo {
       opacity: 1;
       transform: scale(1.08);
     }
 
+    /* Contenedor SVG con desenfoque de entrada 100% compatible con Safari iOS */
     .mda-svg-wrap {
       width: 100%;
       position: relative;
       overflow: visible;
       filter: drop-shadow(0 10px 26px rgba(46, 8, 0, 0.24));
       transition: filter 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+      animation: wrapFocusIn 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
     }
 
-    .mda-logo-trigger:hover .mda-svg-wrap,
+    @keyframes wrapFocusIn {
+      from {
+        filter: blur(7px) drop-shadow(0 14px 28px rgba(46, 8, 0, 0.18));
+      }
+      to {
+        filter: blur(0px) drop-shadow(0 10px 26px rgba(46, 8, 0, 0.24));
+      }
+    }
+
+    .mda-logo-trigger.is-active .mda-svg-wrap,
     .mda-logo-trigger:focus-visible .mda-svg-wrap {
       filter:
         drop-shadow(0 18px 34px rgba(38, 6, 0, 0.36))
@@ -279,73 +338,61 @@
     /* Animaciones de entrada coreografiadas del monograma */
     .glyph-md-reveal {
       opacity: 0;
-      transform: translateY(28px) scale(0.95);
-      transform-box: fill-box;
-      transform-origin: center bottom;
-      filter: blur(8px);
-      animation: glyphAppearMD 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.16s forwards;
+      transform: translateY(26px) scale(0.95);
+      transform-origin: 113px 105px;
+      animation: glyphAppearMD 1.02s cubic-bezier(0.16, 1, 0.3, 1) 0.16s forwards;
     }
 
     .glyph-a-reveal {
       opacity: 0;
-      transform: translate(12px, 26px) scale(0.95);
-      transform-box: fill-box;
-      transform-origin: center bottom;
-      filter: blur(8px);
-      animation: glyphAppearA 1.02s cubic-bezier(0.16, 1, 0.3, 1) 0.32s forwards;
+      transform: translate(11px, 24px) scale(0.95);
+      transform-origin: 196px 105px;
+      animation: glyphAppearA 1s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
     }
 
     @keyframes glyphAppearMD {
       0% {
         opacity: 0;
-        transform: translateY(28px) scale(0.95);
-        filter: blur(8px);
+        transform: translateY(26px) scale(0.95);
       }
-      55% {
-        opacity: 1;
-      }
+      55% { opacity: 1; }
       100% {
         opacity: 1;
         transform: translateY(0) scale(1);
-        filter: blur(0px);
       }
     }
 
     @keyframes glyphAppearA {
       0% {
         opacity: 0;
-        transform: translate(12px, 26px) scale(0.95);
-        filter: blur(8px);
+        transform: translate(11px, 24px) scale(0.95);
       }
-      55% {
-        opacity: 1;
-      }
+      55% { opacity: 1; }
       100% {
         opacity: 1;
         transform: translate(0, 0) scale(1);
-        filter: blur(0px);
       }
     }
 
-    /* Micro-separación cinética de los trazos en hover */
+    /* Micro-separación cinética de los trazos en hover/toque activo */
     .glyph-md-hover,
     .glyph-a-hover {
       transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .mda-logo-trigger:hover .glyph-md-hover,
+    .mda-logo-trigger.is-active .glyph-md-hover,
     .mda-logo-trigger:focus-visible .glyph-md-hover {
       transform: translate(-2.2px, -1.2px);
     }
 
-    .mda-logo-trigger:hover .glyph-a-hover,
+    .mda-logo-trigger.is-active .glyph-a-hover,
     .mda-logo-trigger:focus-visible .glyph-a-hover {
       transform: translate(3.2px, -1.8px);
     }
 
-    /* Pulso elástico al hacer clic sobre el logo */
+    /* Pulso elástico al hacer clic o tocar el logo */
     .mda-logo-trigger.is-clicked .mda-svg-wrap {
-      animation: logoClickBounce 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: logoClickBounce 0.52s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     @keyframes logoClickBounce {
@@ -355,7 +402,7 @@
       100% { transform: scale(1); }
     }
 
-    /* Reflejo especular diagonal en la entrada y en hover */
+    /* Reflejo especular diagonal en la entrada y en estado activo */
     .sheen-overlay {
       opacity: 0;
       pointer-events: none;
@@ -370,12 +417,8 @@
         opacity: 0;
         transform: translateX(-260px);
       }
-      25% {
-        opacity: 0.72;
-      }
-      75% {
-        opacity: 0.6;
-      }
+      25% { opacity: 0.7; }
+      75% { opacity: 0.58; }
       100% {
         opacity: 0;
         transform: translateX(260px);
@@ -389,20 +432,21 @@
       mix-blend-mode: multiply;
     }
 
-    .mda-logo-trigger:hover .hover-specular {
-      opacity: 0.26;
+    .mda-logo-trigger.is-active .hover-specular {
+      opacity: 0.24;
     }
 
     /* ======================================================
-       SUBTÍTULO "MKTG AGENCY" ALINEADO DE BORDE A BORDE
+       SUBTÍTULO "MKTG AGENCY" PROPORCIONAL AL ANCHO DEL LOGO
        ====================================================== */
     .mda-subtitle {
       width: 100%;
-      margin-top: clamp(0.75rem, 1.55vw, 1.15rem);
+      margin-top: clamp(0.6rem, 3.6cqi, 1.15rem);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: clamp(0.68rem, 1.25vw, 0.98rem);
+      font-size: clamp(0.65rem, 1.25vw, 0.96rem);
+      font-size: clamp(10px, 3.85cqi, 15.5px);
       font-weight: 500;
       line-height: 1;
       color: rgba(255, 255, 255, 0.92);
@@ -413,7 +457,7 @@
         text-shadow 0.45s ease;
     }
 
-    .mda-logo-trigger:hover .mda-subtitle,
+    .mda-logo-trigger.is-active .mda-subtitle,
     .mda-logo-trigger:focus-visible .mda-subtitle {
       color: #FFFFFF;
       transform: translateY(2px) scaleX(1.018);
@@ -425,7 +469,7 @@
       opacity: 0;
       transform: translateY(10px);
       animation: subtitleCharIn 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      animation-delay: calc(0.58s + var(--i) * 0.032s);
+      animation-delay: calc(0.56s + var(--i) * 0.032s);
     }
 
     .mda-subtitle .word-spacer {
@@ -448,13 +492,13 @@
        INDICADOR DE CARGA + "EN PROCESO..." DEBAJO DEL LOGO
        ====================================================== */
     .status-loader {
-      margin-top: clamp(2.1rem, 4.8vh, 3.3rem);
+      margin-top: clamp(1.35rem, 4.4dvh, 3.1rem);
       display: inline-flex;
       align-items: center;
-      gap: 0.85rem;
+      gap: 0.78rem;
       opacity: 0;
       transform: translateY(14px);
-      animation: statusFadeUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.98s forwards;
+      animation: statusFadeUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.96s forwards;
     }
 
     @keyframes statusFadeUp {
@@ -470,16 +514,16 @@
 
     .spinner-wrap {
       position: relative;
-      width: 24px;
-      height: 24px;
+      width: 23px;
+      height: 23px;
       display: grid;
       place-items: center;
       flex-shrink: 0;
     }
 
     .spinner-svg {
-      width: 24px;
-      height: 24px;
+      width: 23px;
+      height: 23px;
       animation: spinnerRotate 1.85s linear infinite;
     }
 
@@ -537,13 +581,14 @@
     }
 
     .status-text {
-      font-size: clamp(0.88rem, 1.3vw, 1.02rem);
+      font-size: clamp(0.86rem, 1.3vw, 1.02rem);
       font-weight: 400;
       letter-spacing: 0.14em;
-      color: rgba(255, 255, 255, 0.92);
+      color: rgba(255, 255, 255, 0.94);
       text-shadow: 0 2px 14px rgba(42, 7, 0, 0.35);
       display: inline-flex;
       align-items: baseline;
+      white-space: nowrap;
     }
 
     .status-dots {
@@ -573,27 +618,27 @@
     }
 
     /* ======================================================
-       MARCA EDITORIAL MÍNIMA AL PIE (2026 · MDA MKTG)
+       MARCA EDITORIAL MÍNIMA AL PIE CON SAFE-AREA MÓVIL
        ====================================================== */
     .editorial-footer {
       position: fixed;
       left: 0;
       right: 0;
-      bottom: clamp(1.1rem, 2.8vh, 1.85rem);
+      bottom: max(clamp(0.95rem, 2.5dvh, 1.8rem), calc(env(safe-area-inset-bottom, 0px) + 0.7rem));
       z-index: 5;
       display: flex;
       justify-content: center;
       pointer-events: none;
       opacity: 0;
-      animation: footerIn 1s ease 1.3s forwards;
+      animation: footerIn 1s ease 1.25s forwards;
     }
 
     .editorial-footer span {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 500;
       letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.46);
+      color: rgba(255, 255, 255, 0.48);
     }
 
     @keyframes footerIn {
@@ -601,9 +646,26 @@
       to { opacity: 1; }
     }
 
+    /* Ajuste compacto para teléfonos en modo horizontal (poca altura) */
+    @media (max-height: 460px) {
+      .mda-logo-trigger {
+        width: clamp(160px, 44dvh, 260px);
+        padding: 0.55rem 0.9rem;
+      }
+      .status-loader {
+        margin-top: 0.9rem;
+      }
+      .editorial-footer {
+        bottom: max(0.55rem, env(safe-area-inset-bottom, 0px));
+      }
+      .editorial-footer span {
+        font-size: 0.66rem;
+      }
+    }
+
     /* Accesibilidad: reducción de movimiento */
     @media (prefers-reduced-motion: reduce) {
-      .ambient-stage,
+      .mda-svg-wrap,
       .glyph-md-reveal,
       .glyph-a-reveal,
       .mda-subtitle .ch,
@@ -612,7 +674,9 @@
         animation: none !important;
         opacity: 1 !important;
         transform: none !important;
-        filter: none !important;
+      }
+      .mda-svg-wrap {
+        filter: drop-shadow(0 10px 26px rgba(46, 8, 0, 0.24)) !important;
       }
       .sheen-intro,
       .click-ripple {
@@ -762,7 +826,7 @@
       const hoverSpecGrad = document.getElementById('hoverSpecGrad');
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      // Estado suavizado del cursor (porcentajes 0..100 para el degradado)
+      // Estado suavizado del cursor o dedo (porcentajes 0..100 para el degradado)
       const pointer = {
         targetX: 54,
         targetY: 44,
@@ -774,9 +838,9 @@
         lastMoveTs: 0,
       };
 
-      // Estado magnético / inclinación 3D del logotipo en hover
+      // Estado magnético / inclinación 3D del logotipo
       const tilt = {
-        hovering: false,
+        active: false,
         targetRx: 0,
         targetRy: 0,
         targetTx: 0,
@@ -792,14 +856,74 @@
       function updatePointerTarget(clientX, clientY) {
         const w = window.innerWidth || 1;
         const h = window.innerHeight || 1;
-        pointer.targetX = (clientX / w) * 100;
-        pointer.targetY = (clientY / h) * 100;
+        pointer.targetX = Math.max(0, Math.min(100, (clientX / w) * 100));
+        pointer.targetY = Math.max(0, Math.min(100, (clientY / h) * 100));
         pointer.active = true;
         pointer.lastMoveTs = performance.now();
       }
 
-      window.addEventListener('pointermove', (e) => {
+      function applyLogoTiltFromPoint(clientX, clientY) {
+        if (prefersReducedMotion) return;
+        const rect = logo.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const nx = Math.max(-1, Math.min(1, ((clientX - rect.left) / rect.width) * 2 - 1));
+        const ny = Math.max(-1, Math.min(1, ((clientY - rect.top) / rect.height) * 2 - 1));
+
+        tilt.targetRy = nx * 9;
+        tilt.targetRx = -ny * 7.5;
+        tilt.targetTx = nx * 11;
+        tilt.targetTy = ny * 8;
+
+        const sx = Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100));
+        const sy = Math.max(0, Math.min(100, ((clientY - rect.top) / rect.height) * 100));
+        hoverSpecGrad.setAttribute('cx', sx.toFixed(1) + '%');
+        hoverSpecGrad.setAttribute('cy', sy.toFixed(1) + '%');
+      }
+
+      function activateLogo() {
+        tilt.active = true;
+        tilt.targetScale = 1.045;
+        logo.classList.add('is-active');
+        root.style.setProperty('--hover-boost', '1');
+      }
+
+      function resetLogoTilt() {
+        tilt.active = false;
+        tilt.targetRx = 0;
+        tilt.targetRy = 0;
+        tilt.targetTx = 0;
+        tilt.targetTy = 0;
+        tilt.targetScale = 1;
+        logo.classList.remove('is-active');
+        root.style.setProperty('--hover-boost', '0');
+      }
+
+      // Seguimiento global del degradado para ratón, lápiz y dedo (PC + móvil)
+      window.addEventListener('pointerdown', (e) => {
         updatePointerTarget(e.clientX, e.clientY);
+      }, { passive: true });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!pointer.active && e.clientX === 0 && e.clientY === 0) return;
+        updatePointerTarget(e.clientX, e.clientY);
+        if (e.pointerType === 'touch' && tilt.active) {
+          applyLogoTiltFromPoint(e.clientX, e.clientY);
+        }
+      }, { passive: true });
+
+      window.addEventListener('pointerup', (e) => {
+        if (e.pointerType === 'touch') {
+          resetLogoTilt();
+        }
+      }, { passive: true });
+
+      window.addEventListener('pointercancel', resetLogoTilt, { passive: true });
+
+      // Respaldo explícito para Safari iOS al tocar o deslizar
+      window.addEventListener('touchstart', (e) => {
+        if (e.touches && e.touches.length > 0) {
+          updatePointerTarget(e.touches[0].clientX, e.touches[0].clientY);
+        }
       }, { passive: true });
 
       window.addEventListener('touchmove', (e) => {
@@ -812,45 +936,33 @@
         pointer.active = false;
       });
 
-      // Interacción magnética 3D + brillo especular al pasar el cursor por el logo
-      logo.addEventListener('pointerenter', () => {
-        tilt.hovering = true;
-        tilt.targetScale = 1.045;
-        root.style.setProperty('--hover-boost', '1');
+      // Interacción magnética 3D en PC (hover) y táctil limpia en móvil (press/hold sin quedarse pegada)
+      logo.addEventListener('pointerenter', (e) => {
+        if (e.pointerType === 'touch') return;
+        activateLogo();
       });
+
+      logo.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'touch') {
+          activateLogo();
+          applyLogoTiltFromPoint(e.clientX, e.clientY);
+        }
+      }, { passive: true });
 
       logo.addEventListener('pointermove', (e) => {
-        if (prefersReducedMotion) return;
-        const rect = logo.getBoundingClientRect();
-        const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;  // -1..1
-        const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;  // -1..1
+        if (e.pointerType === 'touch' && !tilt.active) return;
+        applyLogoTiltFromPoint(e.clientX, e.clientY);
+      }, { passive: true });
 
-        tilt.targetRy = nx * 9;
-        tilt.targetRx = -ny * 7.5;
-        tilt.targetTx = nx * 11;
-        tilt.targetTy = ny * 8;
-
-        // Actualiza el reflejo especular sobre el SVG del logo
-        const sx = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
-        const sy = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
-        hoverSpecGrad.setAttribute('cx', sx.toFixed(1) + '%');
-        hoverSpecGrad.setAttribute('cy', sy.toFixed(1) + '%');
+      logo.addEventListener('pointerleave', (e) => {
+        if (e.pointerType !== 'touch') {
+          resetLogoTilt();
+        }
       });
 
-      function resetLogoTilt() {
-        tilt.hovering = false;
-        tilt.targetRx = 0;
-        tilt.targetRy = 0;
-        tilt.targetTx = 0;
-        tilt.targetTy = 0;
-        tilt.targetScale = 1;
-        root.style.setProperty('--hover-boost', '0');
-      }
-
-      logo.addEventListener('pointerleave', resetLogoTilt);
       logo.addEventListener('blur', resetLogoTilt);
 
-      // Onda luminosa + pulso elástico al hacer clic
+      // Onda luminosa + pulso elástico al hacer clic o tocar
       function spawnRipple(x, y) {
         if (prefersReducedMotion) return;
         const ripple = document.createElement('span');
@@ -888,22 +1000,21 @@
       });
 
       // Bucle de animación suave (60fps con amortiguación física)
-      let startTime = performance.now();
+      const startTime = performance.now();
 
       function tick(now) {
         const elapsed = (now - startTime) * 0.001;
 
-        // Si el usuario aún no mueve el cursor o salió de la ventana,
+        // Si el usuario aún no interactúa o dejó de mover el cursor/dedo,
         // el degradado naranja original orbita suavemente con vida propia
-        const isIdle = !pointer.active || (now - pointer.lastMoveTs > 5500 && !tilt.hovering);
+        const isIdle = !pointer.active || (now - pointer.lastMoveTs > 5000 && !tilt.active);
         if (isIdle && !prefersReducedMotion) {
           pointer.targetX = 50 + Math.sin(elapsed * 0.42) * 26;
           pointer.targetY = 48 + Math.cos(elapsed * 0.31) * 18;
         }
 
-        // Interpolación con inercia diferente para foco principal y estela
-        const primaryLerp = prefersReducedMotion ? 0.25 : 0.095;
-        const trailLerp = prefersReducedMotion ? 0.12 : 0.032;
+        const primaryLerp = prefersReducedMotion ? 0.25 : 0.1;
+        const trailLerp = prefersReducedMotion ? 0.12 : 0.034;
 
         pointer.currentX += (pointer.targetX - pointer.currentX) * primaryLerp;
         pointer.currentY += (pointer.targetY - pointer.currentY) * primaryLerp;
@@ -917,7 +1028,6 @@
         root.style.setProperty('--ox', (100 - pointer.trailX).toFixed(2) + '%');
         root.style.setProperty('--oy', (100 - pointer.trailY).toFixed(2) + '%');
 
-        // Interpolación del efecto magnético 3D del logo
         const tiltLerp = 0.11;
         tilt.rx += (tilt.targetRx - tilt.rx) * tiltLerp;
         tilt.ry += (tilt.targetRy - tilt.ry) * tiltLerp;
