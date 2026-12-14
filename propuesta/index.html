@@ -474,18 +474,39 @@
     .hero {
       position: relative;
       isolation: isolate;
+      background: #FFFFFF;
       padding-top: calc(var(--header-h) + clamp(3rem, 7vh, 5.5rem));
-      padding-bottom: clamp(3rem, 6vh, 4.5rem);
+      padding-bottom: clamp(4.5rem, 8.5vh, 6.5rem);
       overflow: hidden;
       --mx: 56%; --my: 38%; --tx: 50%; --ty: 46%; --ox: 34%; --oy: 62%; --boost: 0;
     }
 
     .hero-bg-canvas {
       position: absolute;
-      inset: 0 0 110px 0;
+      inset: 0;
       z-index: -2;
       overflow: hidden;
       background: linear-gradient(150deg, #3A0B01 0%, #7B1B03 34%, #C93A0A 68%, #FD631B 100%);
+      -webkit-mask-image: linear-gradient(
+        to bottom,
+        #000000 0%,
+        #000000 50%,
+        rgba(0, 0, 0, 0.90) 60%,
+        rgba(0, 0, 0, 0.62) 72%,
+        rgba(0, 0, 0, 0.28) 83%,
+        rgba(0, 0, 0, 0.06) 93%,
+        rgba(0, 0, 0, 0) 100%
+      );
+      mask-image: linear-gradient(
+        to bottom,
+        #000000 0%,
+        #000000 50%,
+        rgba(0, 0, 0, 0.90) 60%,
+        rgba(0, 0, 0, 0.62) 72%,
+        rgba(0, 0, 0, 0.28) 83%,
+        rgba(0, 0, 0, 0.06) 93%,
+        rgba(0, 0, 0, 0) 100%
+      );
     }
 
     .h-layer { position: absolute; inset: -12%; pointer-events: none; }
@@ -498,19 +519,21 @@
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
-    /* Desvanecimiento progresivo y limpio desde el degradado naranja hacia el blanco puro */
+    /* Desvanecimiento progresivo sin corte hacia el blanco puro de Quiénes Somos */
     .hero-fade-bottom {
       position: absolute;
       left: 0; right: 0; bottom: 0;
-      height: clamp(230px, 34vh, 360px);
+      height: 52%;
       z-index: -1;
       pointer-events: none;
       background: linear-gradient(
         to bottom,
         rgba(255, 255, 255, 0) 0%,
-        rgba(255, 245, 238, 0.34) 28%,
-        rgba(255, 255, 255, 0.86) 62%,
-        #FFFFFF 84%,
+        rgba(255, 255, 255, 0.06) 18%,
+        rgba(255, 255, 255, 0.24) 38%,
+        rgba(255, 255, 255, 0.56) 58%,
+        rgba(255, 255, 255, 0.85) 76%,
+        rgba(255, 255, 255, 0.97) 90%,
         #FFFFFF 100%
       );
     }
