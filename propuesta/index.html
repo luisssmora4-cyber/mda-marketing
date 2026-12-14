@@ -1623,19 +1623,21 @@
     .contact-ilus {
       border-radius: var(--r-lg);
       overflow: hidden;
+      background: #FFFFFF;
       border: 1px solid var(--border-light);
       box-shadow: var(--shadow-sm);
       position: relative;
-      max-height: 250px;
+      padding: 0.75rem 0.75rem 2.2rem;
     }
-    .contact-ilus img { width: 100%; height: 250px; object-fit: cover; object-position: center 22%; }
+    .contact-ilus img { width: 100%; max-height: 245px; object-fit: contain; margin-inline: auto; }
     .contact-ilus figcaption {
-      position: absolute; left: 14px; bottom: 14px;
-      padding: 0.4rem 0.85rem;
+      position: absolute; left: 14px; bottom: 12px;
+      padding: 0.34rem 0.8rem;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.95);
-      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
-      color: var(--ink-primary);
+      background: var(--orange-tint);
+      border: 1px solid var(--orange-border);
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--orange);
     }
 
     .directory-card {
@@ -2175,7 +2177,7 @@
       <div class="container">
         <div class="about-grid">
           <div class="about-visual" data-reveal>
-            <img class="ilus" src="ilustraciones/mda-equipo.webp" width="550" height="371" alt="Equipo de MDA colaborando en estrategia" loading="lazy" decoding="async" />
+            <img class="ilus" src="ilustraciones/mda-equipo.webp?v=5" width="760" height="546" alt="Equipo de MDA colaborando en estrategia" loading="lazy" decoding="async" />
           </div>
 
           <div>
@@ -2209,7 +2211,7 @@
           <article class="purpose-block" tabindex="0" role="button" aria-expanded="false">
             <div class="purpose-block-top">
               <div class="purpose-block-media">
-                <img class="ilus" src="ilustraciones/mda-meta-equipo.webp" width="351" height="383" alt="Misión de MDA" loading="lazy" decoding="async" />
+                <img class="ilus" src="ilustraciones/mda-meta-equipo.webp?v=5" width="760" height="712" alt="Misión de MDA" loading="lazy" decoding="async" />
               </div>
               <div class="purpose-block-bar">
                 <h3>Misión</h3>
@@ -2231,7 +2233,7 @@
           <article class="purpose-block" tabindex="0" role="button" aria-expanded="false">
             <div class="purpose-block-top">
               <div class="purpose-block-media">
-                <img class="ilus" src="ilustraciones/mda-vision.webp" width="466" height="341" alt="Visión de MDA" loading="lazy" decoding="async" />
+                <img class="ilus" src="ilustraciones/mda-vision.webp?v=5" width="760" height="611" alt="Visión de MDA" loading="lazy" decoding="async" />
               </div>
               <div class="purpose-block-bar">
                 <h3>Visión</h3>
@@ -2253,7 +2255,7 @@
           <article class="purpose-block" tabindex="0" role="button" aria-expanded="false">
             <div class="purpose-block-top">
               <div class="purpose-block-media">
-                <img class="ilus" src="ilustraciones/mda-reconocimiento.webp" width="385" height="346" alt="Valores Corporativos de MDA" loading="lazy" decoding="async" />
+                <img class="ilus" src="ilustraciones/mda-reconocimiento.webp?v=5" width="760" height="646" alt="Valores Corporativos de MDA" loading="lazy" decoding="async" />
               </div>
               <div class="purpose-block-bar">
                 <h3>Valores</h3>
@@ -2298,7 +2300,7 @@
               <button type="button" class="orbital-close-btn" id="orbitCloseBtn" aria-label="Centrar órbita">✕</button>
             </div>
             <div class="orbital-detail-figure" id="orbitDetailFigure">
-              <img class="ilus" src="ilustraciones/mda-diagnostico.webp" width="760" height="643" alt="Fase de El Ciclo MDA" decoding="async" />
+              <img class="ilus" src="ilustraciones/mda-diagnostico.webp?v=5" width="760" height="604" alt="Fase de El Ciclo MDA" decoding="async" />
             </div>
             <h3 id="orbitDetailTitle">Diagnosticar</h3>
             <p id="orbitDetailDesc">Auditamos la situación actual de la empresa, su mercado y su competencia para definir objetivos claros y detectar oportunidades de crecimiento.</p>
@@ -2393,7 +2395,7 @@
                   <ul class="area-bullets"><li>Auditoría comunicacional y diagnóstico competitivo</li><li>Arquitectura de marca y definición de propuesta de valor</li><li>Planes maestros de mercadeo por etapas</li><li>Dirección estratégica para equipos internos</li></ul>
                   <div class="bubble-bottom">
                     <button type="button" class="btn btn--orange btn--sm" data-select-area="Consultoría y Planificación Estratégica">Consultar esta área →</button>
-                    <figure class="bubble-ilus"><img class="ilus" src="ilustraciones/mda-consultoria.webp" width="506" height="493" alt="Ilustración: conversación consultiva entre ejecutivos" loading="lazy" decoding="async" /></figure>
+                    <figure class="bubble-ilus"><img class="ilus" src="ilustraciones/mda-consultoria.webp?v=5" width="760" height="633" alt="Ilustración: conversación consultiva entre ejecutivos" loading="lazy" decoding="async" /></figure>
                   </div>
                 </div>
               </div>
@@ -2417,7 +2419,7 @@
                   <ul class="area-bullets"><li>Conceptualización, preproducción, rodaje y postproducción</li><li>Fotografía comercial y retrato ejecutivo corporativo</li><li>Piezas audiovisuales institucionales y de campaña</li><li>Activos multimedia en estudio o locación según cada proyecto</li></ul>
                   <div class="bubble-bottom">
                     <button type="button" class="btn btn--orange btn--sm" data-select-area="Producción Audiovisual y Multimedia">Consultar esta área →</button>
-                    <figure class="bubble-ilus"><img class="ilus" src="ilustraciones/mda-audiovisual.webp" width="760" height="618" alt="Ilustración: equipo en producción audiovisual" loading="lazy" decoding="async" /></figure>
+                    <figure class="bubble-ilus"><img class="ilus" src="ilustraciones/mda-audiovisual.webp?v=5" width="760" height="619" alt="Ilustración: equipo en producción audiovisual" loading="lazy" decoding="async" /></figure>
                   </div>
                 </div>
               </div>
@@ -2441,7 +2443,7 @@
                   <ul class="area-bullets"><li>Planificación de medios digitales por objetivo comercial</li><li>Gestión y optimización en Meta Ads, Google Ads y TikTok Ads</li><li>Analítica web y seguimiento de conversiones</li><li>Informes ejecutivos periódicos de desempeño</li></ul>
                   <div class="bubble-bottom">
                     <button type="button" class="btn btn--orange btn--sm" data-select-area="Medios Pagos y Mercadeo de Rendimiento (Performance)">Consultar esta área →</button>
-                    <figure class="bubble-ilus"><img class="ilus" src="ilustraciones/mda-performance.webp" width="760" height="607" alt="Ilustración: análisis de desempeño de campañas" loading="lazy" decoding="async" /></figure>
+                    <figure class="bubble-ilus"><img class="ilus" src="ilustraciones/mda-performance.webp?v=5" width="760" height="608" alt="Ilustración: análisis de desempeño de campañas" loading="lazy" decoding="async" /></figure>
                   </div>
                 </div>
               </div>
@@ -2508,7 +2510,7 @@
                   <ul class="area-bullets"><li>Naming y conceptualización de marca</li><li>Diseño de identidad visual y sistemas gráficos corporativos</li><li>Definición de tono y voz institucional</li><li>Manuales de marca y lineamientos de comunicación</li></ul>
                   <div class="bubble-bottom">
                     <button type="button" class="btn btn--orange btn--sm" data-select-area="Identidad Corporativa y Branding">Consultar esta área →</button>
-                    <figure class="bubble-ilus"><img class="ilus" src="ilustraciones/mda-branding.webp" width="760" height="705" alt="Ilustración: diseño de identidad visual de marca" loading="lazy" decoding="async" /></figure>
+                    <figure class="bubble-ilus"><img class="ilus" src="ilustraciones/mda-branding.webp?v=5" width="760" height="677" alt="Ilustración: diseño de identidad visual de marca" loading="lazy" decoding="async" /></figure>
                   </div>
                 </div>
               </div>
@@ -2532,7 +2534,7 @@
                   <ul class="area-bullets"><li>Estrategia editorial multicanal y redacción corporativa</li><li>Gestión de comunidades digitales (Community Management)</li><li>Diseño y arquitectura web institucional</li><li>Posicionamiento en buscadores (SEO) e inteligencia artificial (GEO)</li></ul>
                   <div class="bubble-bottom">
                     <button type="button" class="btn btn--orange btn--sm" data-select-area="Ecosistema Digital, Contenidos y Posicionamiento (SEO/GEO)">Consultar esta área →</button>
-                    <figure class="bubble-ilus"><img class="ilus" src="ilustraciones/mda-digital.webp" width="760" height="543" alt="Ilustración: ecosistema digital y posicionamiento" loading="lazy" decoding="async" /></figure>
+                    <figure class="bubble-ilus"><img class="ilus" src="ilustraciones/mda-digital.webp?v=5" width="760" height="545" alt="Ilustración: ecosistema digital y posicionamiento" loading="lazy" decoding="async" /></figure>
                   </div>
                 </div>
               </div>
@@ -2556,7 +2558,7 @@
                   <ul class="area-bullets"><li>Conceptualización y coordinación de activaciones de marca</li><li>Lanzamientos corporativos y eventos institucionales</li><li>Gestión estratégica de espacios en medios exteriores</li><li>Articulación de presencia exterior con campañas digitales</li></ul>
                   <div class="bubble-bottom">
                     <button type="button" class="btn btn--orange btn--sm" data-select-area="Experiencias y Medios Exteriores">Consultar esta área →</button>
-                    <figure class="bubble-ilus"><img class="ilus" src="ilustraciones/mda-experiencias.webp" width="760" height="640" alt="Ilustración: lanzamiento de marca frente a una valla exterior" loading="lazy" decoding="async" /></figure>
+                    <figure class="bubble-ilus"><img class="ilus" src="ilustraciones/mda-experiencias.webp?v=5" width="760" height="641" alt="Ilustración: lanzamiento de marca frente a una valla exterior" loading="lazy" decoding="async" /></figure>
                   </div>
                 </div>
               </div>
@@ -2638,7 +2640,7 @@
 
           <aside class="contact-aside" data-reveal>
             <figure class="contact-ilus">
-              <img class="ilus" src="ilustraciones/mda-acuerdo.webp" width="506" height="501" alt="Acuerdo y alianza estratégica entre MDA y su cliente" loading="lazy" decoding="async" />
+              <img class="ilus" src="ilustraciones/mda-acuerdo.webp?v=5" width="760" height="656" alt="Acuerdo y alianza estratégica entre MDA y su cliente" loading="lazy" decoding="async" />
               <figcaption>Alianza estratégica</figcaption>
             </figure>
 
@@ -3057,25 +3059,25 @@
           num: '01 / 04',
           title: 'Diagnosticar',
           desc: 'Auditamos la situación actual de la empresa, su mercado y su competencia para definir objetivos claros y detectar oportunidades de crecimiento.',
-          img: 'ilustraciones/mda-diagnostico.webp',
+          img: 'ilustraciones/mda-diagnostico.webp?v=5',
         },
         {
           num: '02 / 04',
           title: 'Definir',
           desc: 'Diseñamos la estrategia, el posicionamiento, la identidad y la hoja de ruta a la medida de los requerimientos reales del cliente.',
-          img: 'ilustraciones/mda-plano.webp',
+          img: 'ilustraciones/mda-plano.webp?v=5',
         },
         {
           num: '03 / 04',
           title: 'Ejecutar',
           desc: 'Ejecutamos lo definido en la estrategia según las necesidades de cada proyecto: identidad, ecosistema digital, contenidos, pauta o producción audiovisual cuando el proyecto lo requiera.',
-          img: 'ilustraciones/mda-ascenso.webp',
+          img: 'ilustraciones/mda-ascenso.webp?v=5',
         },
         {
           num: '04 / 04',
           title: 'Amplificar y Optimizar',
           desc: 'Desplegamos la estrategia en los canales definidos, monitoreamos su desempeño mediante indicadores claros y realizamos ajustes continuos para mejorar los resultados de cada ciclo.',
-          img: 'ilustraciones/mda-cumbre.webp',
+          img: 'ilustraciones/mda-cumbre.webp?v=5',
         },
       ];
 
