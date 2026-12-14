@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /propuesta/
+Sitemap: https://mda-marketing.com/sitemap.xml
